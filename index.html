@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vittal Salud CR | Arsenal Clínico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #030704;
+            --emerald: #10b981;
+            --emerald-light: #34d399;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-muted: #94a3b8;
+        }
+        body { background: var(--bg); color: #f1f5f9; font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
+        
+        header { padding: 4rem 5%; text-align: center; background: linear-gradient(to bottom, #060d07, #030704); }
+        h1 { font-family: 'Outfit', sans-serif; font-size: 3.5rem; margin: 0; color: var(--emerald); letter-spacing: -2px; line-height: 1; }
+        .slogan { color: var(--text-muted); font-size: 1.2rem; margin-top: 1rem; font-weight: 300; text-transform: uppercase; letter-spacing: 2px; }
+
+        .search-area { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(20px); background: rgba(3,7,4,0.8); border-bottom: 1px solid var(--border); padding: 1.5rem 5%; }
+        .search-input { 
+            width: 100%; max-width: 800px; margin: 0 auto; display: block;
+            padding: 1rem 2rem; background: var(--glass); border: 1px solid var(--border); 
+            border-radius: 100px; color: white; font-size: 1.1rem; outline: none; transition: 0.3s;
+        }
+        .search-input:focus { border-color: var(--emerald); box-shadow: 0 0 30px rgba(16,185,129,0.1); }
+
+        .container { padding: 3rem 5%; }
+        section-title { display: block; font-family: 'Outfit', sans-serif; font-size: 2.2rem; color: white; margin-bottom: 2rem; border-left: 5px solid var(--emerald); padding-left: 1.5rem; }
+        
+        /* Grid Layouts */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; margin-bottom: 5rem; }
+        
+        /* Protocol Cards (The BIG value) */
+        .protocol-card { 
+            background: linear-gradient(145deg, rgba(16,185,129,0.1), rgba(255,255,255,0.02));
+            border: 1px solid rgba(16,185,129,0.2); border-radius: 32px; padding: 3rem;
+            position: relative; transition: 0.4s;
+        }
+        .protocol-card:hover { transform: translateY(-10px); border-color: var(--emerald); background: rgba(16,185,129,0.15); }
+        .protocol-badge { position: absolute; top: 2rem; left: 3rem; background: var(--emerald); color: black; padding: 0.4rem 1rem; border-radius: 5px; font-weight: 900; font-size: 0.7rem; }
+        .protocol-price { font-size: 2rem; font-weight: 900; color: white; margin: 1.5rem 0; }
+        .protocol-includes { font-size: 0.8rem; color: var(--emerald-light); font-weight: 600; text-transform: uppercase; margin-top: 1.5rem; }
+
+        /* Product Cards */
+        .product-card { 
+            background: var(--glass); border: 1px solid var(--border); border-radius: 28px; padding: 1.5rem;
+            display: flex; flex-direction: column; transition: 0.3s;
+        }
+        .product-card:hover { border-color: var(--emerald); background: rgba(255,255,255,0.05); }
+        .product-card img { width: 100%; height: 260px; object-fit: contain; margin-bottom: 1.5rem; border-radius: 18px; background: white; padding: 1rem; box-sizing: border-box; }
+        
+        h3 { font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin: 0.5rem 0; color: white; line-height: 1.2; }
+        .cat-tag { font-size: 0.7rem; text-transform: uppercase; color: var(--emerald); font-weight: 800; margin-bottom: 0.5rem; }
+        .product-price { font-size: 1.8rem; font-weight: 800; color: white; margin: 1rem 0; }
+        .desc-text { font-size: 0.95rem; color: var(--text-muted); flex-grow: 1; line-height: 1.5; }
+
+        .btn-wa { 
+            display: block; width: 100%; padding: 1.3rem; margin-top: 2rem;
+            background: var(--emerald); color: #030704; text-align: center;
+            text-decoration: none; border-radius: 100px; font-weight: 800; transition: 0.4s;
+        }
+        .btn-wa:hover { background: white; transform: rotate(-1deg) scale(1.03); }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>VITTAL SALUD CR</h1>
+        <div class="slogan">Ciencia Natural de Alta Absorción • Protocolos Clínicos de Precisión</div>
+    </header>
+
+    <div class="search-area">
+        <input type="text" id="searchInput" class="search-input" placeholder="Busca solución: 'dolor', 'ansiedad', 'azúcar', 'dormir'...">
+    </div>
+
+    <div class="container">
+        <section-title>Protocolos de Intervención (Combos)</section-title>
+        <div class="grid" id="protocolGrid">
+            <!-- Protocol Cards -->
+            <div class="protocol-card" data-tags="estres ansiedad cortisol sueño energia">
+                <div class="protocol-badge">Combo Clínico</div>
+                <h3 style="margin-top:2rem">Protocolo Estrés Crónico</h3>
+                <p class="desc-text">La solución definitiva para regular el cortisol y recuperar el equilibrio emocional y la calidad del sueño profundo.</p>
+                <div class="protocol-includes">Incluye: Adaptógeno Avanzado + Magnesio + Omega-3</div>
+                <div class="protocol-price">₡59 710</div>
+                <a href="https://wa.me/50672096002?text=Me interesa el Protocolo de Estrés Crónico" class="btn-wa">Lo necesito ahora</a>
+            </div>
+
+            <div class="protocol-card" data-tags="azucar insulina metabolismo peso adelgazar">
+                <div class="protocol-badge">Ozempic Natural</div>
+                <h3 style="margin-top:2rem">Protocolo Control Metabólico</h3>
+                <p class="desc-text">Intervención de precisión para optimizar la sensibilidad a la insulina y el control de la glucosa sistémica.</p>
+                <div class="protocol-includes">Incluye: Berberina LipoMicel + Magnesio TRAACS</div>
+                <div class="protocol-price">₡47 960</div>
+                <a href="https://wa.me/50672096002?text=Me interesa el Protocolo Control Metabólico" class="btn-wa">Optimizar Metabolismo</a>
+            </div>
+            
+            <div class="protocol-card" data-tags="dolor inflamacion rodilla espalda articulaciones">
+                <div class="protocol-badge">Escudo Clínico</div>
+                <h3 style="margin-top:2rem">Protocolo Inflamación Sistémica</h3>
+                <p class="desc-text">Potente sinergia anti-inflamatoria de grado médico para bloquear las vías del dolor y reparar cartílagos.</p>
+                <div class="protocol-includes">Incluye: Cúrcuma Meriva + Boswellia + UC-II</div>
+                <div class="protocol-price">₡93 670</div>
+                <a href="https://wa.me/50672096002?text=Me interesa el Protocolo de Inflamación" class="btn-wa">Bajar Inflamación</a>
+            </div>
+        </div>
+
+        <section-title>Arsenal de Suplementos Individuales</section-title>
+        <div class="grid" id="productGrid">
+            <!-- Product Cards with REAL Bottle Images -->
+            <div class="product-card" data-tags="magnesio sueño musculo traacs">
+                <div class="cat-tag">Mineral de Precisión</div>
+                <img src="https://m.media-amazon.com/images/I/719h8jS-KkL._AC_SL1500_.jpg" alt="Magnesio">
+                <h3>Magnesio TRAACS® (Glicinato)</h3>
+                <p class="desc-text">Doctor's Best. Máxima absorción muscular y cerebral. Relajación profunda y sueño reparador.</p>
+                <div class="product-price">₡12 990</div>
+                <a href="https://wa.me/50672096002?text=Deseo el Magnesio TRAACS" class="btn-wa">Solicitar</a>
+            </div>
+
+            <div class="product-card" data-tags="curcuma meriva inflamacion dolor">
+                <div class="cat-tag">Intervención Terapéutica</div>
+                <img src="https://m.media-amazon.com/images/I/71qL-m4kS6L._AC_SL1500_.jpg" alt="Meriva">
+                <h3>Cúrcuma Meriva® Phytosome</h3>
+                <p class="desc-text">Doctor's Best. Absorción 29 veces superior. Escudo anti-inflamatorio de referencia clínica mundial.</p>
+                <div class="product-price">₡49 000</div>
+                <a href="https://wa.me/50672096002?text=Deseo la Cúrcuma Meriva" class="btn-wa">Solicitar</a>
+            </div>
+
+            <div class="product-card" data-tags="azucar berberina ozempic metabolismo">
+                <div class="cat-tag">Control Glucémico</div>
+                <img src="https://m.media-amazon.com/images/I/71vO5u+Q1yL._AC_SL1500_.jpg" alt="Berberina">
+                <h3>Berberina LipoMicel® 1200mg</h3>
+                <p class="desc-text">Natural Factors. Tecnología micelar para una absorción inigualable. El Ozempic natural de Vittal.</p>
+                <div class="product-price">₡34 970</div>
+                <a href="https://wa.me/50672096002?text=Deseo la Berberina LipoMicel" class="btn-wa">Solicitar</a>
+            </div>
+
+            <div class="product-card" data-tags="omega aceite pescado cerebro corazon">
+                <div class="cat-tag">Base Lipídica</div>
+                <img src="https://m.media-amazon.com/images/I/71Yv8y6D90L._AC_SL1500_.jpg" alt="Omega 3">
+                <h3>Omega-3 Triple Strength SR</h3>
+                <p class="desc-text">Sports Research (IFOS). 1050mg de EPA/DHA. Pureza máxima para salud cognitiva y cardiaca.</p>
+                <div class="product-price">₡27 970</div>
+                <a href="https://wa.me/50672096002?text=Deseo el Omega-3 Triple" class="btn-wa">Solicitar</a>
+            </div>
+
+            <div class="product-card" data-tags="estres ashwagandha rhodiola adr">
+                <div class="cat-tag">Línea Adaptógena</div>
+                <img src="https://m.media-amazon.com/images/I/71p+9L7vHSL._AC_SL1500_.jpg" alt="Adaptogeno">
+                <h3>Adaptógeno Avanzado Anti-Estrés</h3>
+                <p class="desc-text">Life Extension. Mezcla clínica de Ashwagandha y Rhodiola para regular el estrés y la energía mental.</p>
+                <div class="product-price">₡18 750</div>
+                <a href="https://wa.me/50672096002?text=Deseo el Adaptógeno Anti-Estrés" class="btn-wa">Solicitar</a>
+            </div>
+
+            <div class="product-card" data-tags="probiotico colon digestion flora">
+                <div class="cat-tag">Salud Digestiva</div>
+                <img src="https://m.media-amazon.com/images/I/71ZpT9-7dWL._AC_SL1500_.jpg" alt="LactoBif">
+                <h3>LactoBif® 65 (65 Billones)</h3>
+                <p class="desc-text">Probióticos de alta potencia para reconstruir la flora y el sistema inmune desde el intestino.</p>
+                <div class="product-price">₡24 960</div>
+                <a href="https://wa.me/50672096002?text=Deseo el LactoBif 65" class="btn-wa">Solicitar</a>
+            </div>
+
+            <div class="product-card" data-tags="sop mujer inositol hormonas">
+                <div class="cat-tag">Balance Hormonal</div>
+                <img src="https://m.media-amazon.com/images/I/71Xm6G6gHML._AC_SL1500_.jpg" alt="Inositol">
+                <h3>Myo-Inositol Nutricost</h3>
+                <p class="desc-text">Nutricost Women. Especialmente formulado para SOP, balance hormonal femenino y metabolismo.</p>
+                <div class="product-price">₡15 950</div>
+                <a href="https://wa.me/50672096002?text=Deseo el Myo-Inositol" class="btn-wa">Solicitar</a>
+            </div>
+            
+            <div class="product-card" data-tags="nmn longevidad vitalidad energia">
+                <div class="cat-tag">Longevidad Celular</div>
+                <img src="https://m.media-amazon.com/images/I/71Y+R6O0fWL._AC_SL1500_.jpg" alt="NMN">
+                <h3>NMN Pure 175mg</h3>
+                <p class="desc-text">Longevidad y vitalidad celular avanzada. Poderoso precursor de NAD+ para reparación celular.</p>
+                <div class="product-price">₡20 000</div>
+                <a href="https://wa.me/50672096002?text=Deseo el NMN Pure" class="btn-wa">Solicitar</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const cards = document.querySelectorAll('.protocol-card, .product-card');
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                const tags = card.getAttribute('data-tags');
+                if(text.includes(term) || tags.includes(term)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
